@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f7fb">
+<title>Thailand Address Form | ข้อมูลจัดส่งสินค้า</title>
+<style>
+:root{--ink:#172033;--muted:#687386;--line:#e5e9f0;--blue:#2563eb;--bg:#f5f7fb;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#f4f7ff,#f8fafc 55%,#eef4ff);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);min-height:100vh}
+.wrap{max-width:760px;margin:0 auto;padding:34px 18px 56px}.brand{display:flex;align-items:center;gap:11px;margin:0 0 22px}.logo{width:42px;height:42px;border-radius:13px;background:#e8efff;color:var(--blue);display:grid;place-items:center;font-size:21px;font-weight:800}.brand b{font-size:15px}.brand small{display:block;color:var(--muted);font-size:11px;letter-spacing:.08em}
+.card{background:var(--white);border:1px solid #e9edf4;border-radius:24px;padding:30px;box-shadow:0 18px 55px #1b2a4410}.eyebrow{font-size:11px;font-weight:800;letter-spacing:.13em;color:var(--blue)}h1{font-size:27px;line-height:1.25;margin:9px 0 8px}.intro{color:var(--muted);font-size:14px;line-height:1.7;margin:0 0 26px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:17px}.field{min-width:0}.full{grid-column:1/-1}label{display:block;font-size:13px;font-weight:700;margin:0 0 8px}.req{color:#e5484d}input,select,textarea{width:100%;border:1px solid #dfe5ee;border-radius:12px;padding:13px 14px;background:#fff;color:var(--ink);font:inherit;font-size:14px;outline:none;transition:.18s}input:focus,select:focus,textarea:focus{border-color:#7aa2ff;box-shadow:0 0 0 4px #2563eb12}input::placeholder,textarea::placeholder{color:#a0a8b6}select:disabled{background:#f5f6f8;color:#a0a8b6}textarea{resize:vertical;min-height:86px}.hint{font-size:11px;color:var(--muted);margin-top:6px}.actions{margin-top:24px}.btn{width:100%;border:0;border-radius:13px;background:var(--blue);color:white;font:700 15px inherit;padding:15px;cursor:pointer;box-shadow:0 8px 18px #2563eb2b}.btn:disabled{opacity:.6;cursor:wait}.privacy{text-align:center;color:#8791a1;font-size:11px;line-height:1.6;margin:15px 10px 0}.status{display:none;margin-top:16px;padding:14px;border-radius:12px;font-size:13px;line-height:1.6}.status.ok{display:block;background:#eaf8ef;color:#176b38}.status.err{display:block;background:#fff0f0;color:#a62b2b}.loading{color:var(--muted);font-size:12px;margin-top:5px}.footer{text-align:center;color:#9aa3b2;font-size:11px;margin-top:20px}
+@media(max-width:560px){.wrap{padding:20px 12px 36px}.card{padding:22px 17px;border-radius:19px}h1{font-size:23px}.grid{grid-template-columns:1fr;gap:15px}.full{grid-column:auto}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="brand"><div class="logo">TH</div><div><b>THAILAND ADDRESS FORM</b><small>SECURE SHIPPING DETAILS</small></div></div>
+  <section class="card">
+    <div class="eyebrow">CUSTOMER INFORMATION</div>
+    <h1>ข้อมูลสำหรับจัดส่งสินค้า</h1>
+    <p class="intro">กรุณากรอกข้อมูลผู้รับและตรวจสอบที่อยู่ให้ถูกต้องก่อนกดยืนยัน</p>
+    <form id="addressForm">
+      <div class="grid">
+        <div class="field full"><label for="fullname">ชื่อ-นามสกุลผู้รับ <span class="req">*</span></label><input id="fullname" name="fullname" autocomplete="name" placeholder="ชื่อและนามสกุล" required maxlength="120"></div>
+        <div class="field"><label for="phone">เบอร์โทรศัพท์ <span class="req">*</span></label><input id="phone" name="phone" inputmode="tel" autocomplete="tel" placeholder="08XXXXXXXX" required maxlength="10" pattern="0[0-9]{9}"><div class="hint">กรอกตัวเลข 10 หลัก</div></div>
+        <div class="field"><label for="province">จังหวัด <span class="req">*</span></label><select id="province" required disabled><option value="">กำลังโหลดจังหวัด...</option></select></div>
+        <div class="field"><label for="district">อำเภอ / เขต <span class="req">*</span></label><select id="district" required disabled><option value="">เลือกจังหวัดก่อน</option></select></div>
+        <div class="field"><label for="subdistrict">ตำบล / แขวง <span class="req">*</span></label><select id="subdistrict" required disabled><option value="">เลือกอำเภอก่อน</option></select></div>
+        <div class="field"><label for="postcode">รหัสไปรษณีย์ <span class="req">*</span></label><input id="postcode" name="postcode" inputmode="numeric" placeholder="รหัสไปรษณีย์" required maxlength="5" pattern="[0-9]{5}" readonly></div>
+        <div class="field full"><label for="address">บ้านเลขที่ / หมู่ / อาคาร / ซอย / ถนน <span class="req">*</span></label><textarea id="address" name="address" autocomplete="street-address" placeholder="เช่น 99/1 หมู่ 2 ซอย... ถนน..." required maxlength="500"></textarea></div>
+        <div class="field full"><label for="note">รายละเอียดเพิ่มเติม (ถ้ามี)</label><textarea id="note" name="note" placeholder="จุดสังเกต หรือคำแนะนำสำหรับพนักงานจัดส่ง" maxlength="500"></textarea></div>
+      </div>
+      <input type="text" id="website" name="website" autocomplete="off" tabindex="-1" aria-hidden="true" style="position:absolute;left:-9999px">
+      <div class="actions"><button class="btn" id="submitBtn" type="submit" disabled>กำลังเตรียมแบบฟอร์ม...</button></div>
+      <div class="status" id="status" role="status" aria-live="polite"></div>
+      <p class="privacy">ข้อมูลนี้ใช้เพื่อดำเนินการจัดส่งสินค้าเท่านั้น กรุณาตรวจสอบความถูกต้องก่อนส่ง</p>
+    </form>
+  </section>
+  <div class="footer">Thailand Address Form · Customer Shipping</div>
+</main>
+<script>
+/* ตั้งค่า URL ของ Google Apps Script Web App ในบรรทัดด้านล่าง */
+const GOOGLE_SCRIPT_URL = "PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE";
+/* ฐานข้อมูลพื้นที่ประเทศไทยจาก GeoThai (CC BY 4.0) */
+const DATA_BASE = "https://cdn.jsdelivr.net/gh/GeoThai/data@v2026.10.23/json/";
+const $ = id => document.getElementById(id);
+let provinces=[], districts=[], subdistricts=[];
+function setOptions(el,items,placeholder){el.innerHTML="";const first=document.createElement("option");first.value="";first.textContent=placeholder;el.appendChild(first);items.forEach(item=>{const o=document.createElement("option");o.value=item.code;o.textContent=item.name_th;el.appendChild(o)});el.disabled=false}
+async function loadAddressData(){
+  try{
+    const files=await Promise.all(["provinces.json","districts.json","subdistricts.json"].map(async f=>{const r=await fetch(DATA_BASE+f);if(!r.ok)throw Error("โหลดฐานข้อมูลที่อยู่ไม่สำเร็จ");return r.json()}));
+    provinces=files[0];districts=files[1];subdistricts=files[2];
+    setOptions($("province"),provinces,"เลือกจังหวัด");
+    $("submitBtn").disabled=false;$("submitBtn").textContent="ยืนยันข้อมูลจัดส่ง";
+  }catch(e){$("province").innerHTML='<option value="">โหลดข้อมูลไม่สำเร็จ กรุณารีเฟรช</option>';$("status").className="status err";$("status").textContent="ไม่สามารถโหลดฐานข้อมูลจังหวัดได้ โปรดตรวจสอบอินเทอร์เน็ตแล้วรีเฟรชหน้าเว็บ"}
+}
+$("province").addEventListener("change",()=>{
+ const p=$("province").value;const list=districts.filter(x=>String(x.province_code)===String(p));
+ setOptions($("district"),list,"เลือกอำเภอ / เขต");$("subdistrict").innerHTML='<option value="">เลือกอำเภอก่อน</option>';$("subdistrict").disabled=true;$("postcode").value="";
+});
+$("district").addEventListener("change",()=>{
+ const d=$("district").value;const list=subdistricts.filter(x=>String(x.district_code)===String(d));
+ setOptions($("subdistrict"),list,"เลือกตำบล / แขวง");$("postcode").value="";
+});
+$("subdistrict").addEventListener("change",()=>{
+ const s=subdistricts.find(x=>String(x.code)===String($("subdistrict").value));
+ $("postcode").value=s&&s.postal_codes&&s.postal_codes.length?s.postal_codes[0]:"";
+});
+$("phone").addEventListener("input",e=>{e.target.value=e.target.value.replace(/\D/g,"").slice(0,10)});
+$("postcode").addEventListener("input",e=>{e.target.value=e.target.value.replace(/\D/g,"").slice(0,5)});
+$("addressForm").addEventListener("submit",async e=>{
+ e.preventDefault();const status=$("status");status.className="status";status.textContent="";
+ if($("website").value)return;
+ if(!/^[0-9]{10}$/.test($("phone").value)){status.className="status err";status.textContent="กรุณากรอกเบอร์โทรศัพท์ 10 หลัก";return}
+ if(!/^[0-9]{5}$/.test($("postcode").value)){status.className="status err";status.textContent="ไม่พบรหัสไปรษณีย์ กรุณาเลือกตำบลอีกครั้ง";return}
+ if(GOOGLE_SCRIPT_URL.startsWith("PASTE_")){status.className="status err";status.textContent="เว็บไซต์ยังไม่ได้เชื่อมต่อ Google Sheets โปรดตั้งค่า URL ในไฟล์ index.html ตามคู่มือก่อนเปิดใช้งาน";return}
+ const p=provinces.find(x=>String(x.code)===$("province").value);
+ const d=districts.find(x=>String(x.code)===$("district").value);
+ const s=subdistricts.find(x=>String(x.code)===$("subdistrict").value);
+ const data={fullname:$("fullname").value.trim(),phone:$("phone").value,address:$("address").value.trim(),province:p?.name_th||"",district:d?.name_th||"",subdistrict:s?.name_th||"",postcode:$("postcode").value,note:$("note").value.trim(),source:"Thailand Address Form"};
+ const btn=$("submitBtn");btn.disabled=true;btn.textContent="กำลังส่งข้อมูล...";
+ try{
+   /* Apps Script รับข้อมูลแบบ form-urlencoded ผ่าน no-cors */
+   const body=new URLSearchParams(data);
+   await fetch(GOOGLE_SCRIPT_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/x-www-form-urlencoded;charset=UTF-8"},body:body.toString()});
+   $("addressForm").reset();$("district").innerHTML='<option value="">เลือกจังหวัดก่อน</option>';$("district").disabled=true;$("subdistrict").innerHTML='<option value="">เลือกอำเภอก่อน</option>';$("subdistrict").disabled=true;$("postcode").value="";
+   status.className="status ok";status.textContent="ส่งข้อมูลเรียบร้อยแล้ว ขอบคุณที่กรอกข้อมูลจัดส่ง";
+ }catch(err){status.className="status err";status.textContent="ส่งข้อมูลไม่สำเร็จ กรุณาลองใหม่อีกครั้ง"}
+ finally{btn.disabled=false;btn.textContent="ยืนยันข้อมูลจัดส่ง"}
+});
+loadAddressData();
+</script>
+</body></html>
